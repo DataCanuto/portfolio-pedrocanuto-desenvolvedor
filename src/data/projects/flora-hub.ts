@@ -24,13 +24,13 @@ export const floraHubUx: Project = {
   slug: 'google-ux-designer',
   ...FLORA_HUB,
   shortDescription:
-    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com 37 pessoas, persona, mapa de empatia, auditoria de concorrentes, wireframes e protótipo no Figma. O projeto segue no SENAI CIMATEC, com a Apresentação da Documentação (dez/2026).',
+    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, personas, mapa de empatia, auditoria de concorrentes, wireframes e testes de usabilidade.',
   description:
-    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, mapa de empatia, mapa da jornada, auditoria de concorrentes e protótipos de baixa e alta fidelidade.',
+    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, mapa de empatia, mapa da jornada, auditoria de concorrentes e testes de usabilidade.',
   problem:
-    'Quem cuida de plantas encontra informação espalhada em grupos de WhatsApp, vídeos, sites, apps e lojas, que muitas vezes se contradizem; a pessoa não sabe em qual confiar, se há risco para quem está por perto nem se é a época certa.',
+    'Quem quer cuidar de plantas depende de grupos de WhatsApp, vídeos e buscas soltas na internet: informação fragmentada e pouco confiável, principalmente sobre a segurança das plantas para crianças e pets.',
   objective:
-    'Projetar, seguindo o processo de UX do Google (empatia, definição, ideação, prototipação e teste), um hub que reúna identificação de plantas, cuidados com fonte e comunidade; o teste com usuários é o próximo passo.',
+    'Projetar, seguindo o processo de UX do Google (empatia, definição, ideação, prototipação e teste), um app que reúna identificação de plantas, cuidados confiáveis e comunidade, validado em testes com usuários.',
   status: 'concluido',
   category: 'frontend',
   featured: false,

@@ -85,7 +85,7 @@ export default function MockupsShowcase() {
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mb-6">
             Do wireframe de baixa fidelidade aos mockups finais do Flora Hub, aplicando tipografia,
-            cor, componentes e a revisão das telas feita pela equipe.
+            cor, componentes e os achados do estudo de usabilidade.
           </p>
 
           <a
