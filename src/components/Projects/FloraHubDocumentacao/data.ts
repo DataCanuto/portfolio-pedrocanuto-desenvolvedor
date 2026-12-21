@@ -13,7 +13,7 @@ export const apresentacao = {
   subtitle: 'Relatório de Desenvolvimento do Protótipo',
   context: 'SENAI CIMATEC · Técnico em Desenvolvimento de Sistemas · Prototipagem',
   team: 'Diego Santos, Lucas Martins, Pedro Canuto, Rodrigo Rodovalho e Vinicius Andrade',
-  professor: 'Pedro Henrique',
+  professor: 'Pedro Henrique de Jesus Santana',
   date: 'dezembro de 2026',
   pdf: `${BASE}/flora-hub-documentacao.pdf`,
   pptx: `${BASE}/flora-hub-documentacao.pptx`,
