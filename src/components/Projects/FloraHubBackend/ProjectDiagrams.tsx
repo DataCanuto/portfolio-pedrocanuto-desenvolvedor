@@ -173,10 +173,11 @@ export default function ProjectDiagrams() {
 
           <div className="bg-accent-orange/10 border border-accent-orange/30 rounded-lg p-4 mt-6">
             <p className="text-gray-300 text-sm">
-              <span className="text-accent-orange font-bold">Persistência versionada:</span> 7
-              migrations Flyway no PostgreSQL (identificações, plantas e cuidados, condições
-              ambientais, análises e recomendações), com <code>ddl-auto=validate</code> para o
-              Hibernate nunca alterar o schema sozinho.
+              <span className="text-accent-orange font-bold">Persistência na fase de teste:</span>{' '}
+              PostgreSQL com tabelas geradas pelo Hibernate a partir das entidades
+              (identificações, plantas e cuidados, condições ambientais, análises, toxicidade e
+              fitoterápicos). As bases da ASPCA e da Anvisa entram por <code>data.sql</code>. O
+              versionamento com Flyway volta quando o schema estabilizar.
             </p>
           </div>
         </div>

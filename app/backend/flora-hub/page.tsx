@@ -9,6 +9,11 @@ import Endpoints from '@/components/Projects/FloraHubBackend/Endpoints';
 import ProjectHeader from '@/components/Projects/ProjectHeader';
 import { ProjectCaseHero } from '@/components/Projects/ProjectCaseHero';
 import { Footer } from '@/components';
+import {
+  DocumentacaoBox,
+  RequisitosStatus,
+  SituacaoAtual,
+} from '@/components/Projects/FloraHubDocumentacao';
 import { getProject } from '@/data';
 import {
   BookOpen,
@@ -19,13 +24,19 @@ import {
   GitBranch,
   GraduationCap,
   ArrowRight,
+  Presentation,
+  CalendarCheck,
+  ClipboardCheck,
 } from 'lucide-react';
 
 const project = getProject('flora-hub-backend');
 
 export default function FloraHubBackendPage() {
   const projectSections = [
+    { id: 'documentacao', label: 'Apresentação da Documentação', icon: <Presentation size={16} /> },
     { id: 'overview', label: 'Visão Geral', icon: <BookOpen size={16} /> },
+    { id: 'situacao', label: 'Situação Atual', icon: <CalendarCheck size={16} /> },
+    { id: 'requisitos', label: 'Requisitos', icon: <ClipboardCheck size={16} /> },
     { id: 'architecture', label: 'Arquitetura & Regras', icon: <Layers size={16} /> },
     { id: 'simulation', label: 'Simulação', icon: <Smartphone size={16} /> },
     { id: 'foundation', label: 'Base: Budgeting', icon: <GitBranch size={16} /> },
@@ -53,12 +64,12 @@ export default function FloraHubBackendPage() {
     {
       topic: 'Integrações externas',
       budgeting: 'OpenAI (chat, Whisper, TTS)',
-      florahub: 'OpenAI + OpenWeather, com cache e degradação controlada',
+      florahub: 'OpenAI + OpenWeather + GBIF, iNaturalist, POWO, ASPCA e Anvisa',
     },
     {
       topic: 'Persistência',
       budgeting: 'MySQL com Docker Compose',
-      florahub: 'PostgreSQL com migrations Flyway',
+      florahub: 'PostgreSQL com JPA; bases da ASPCA e da Anvisa via data.sql',
     },
   ];
 
@@ -73,9 +84,22 @@ export default function FloraHubBackendPage() {
 
       <ProjectCaseHero project={project} detailsId="overview" />
 
+      {/* Apresentação da Documentação (slides + vídeo) */}
+      <DocumentacaoBox />
+
       {/* Visão Geral */}
       <section id="overview">
         <ProjectOverview />
+      </section>
+
+      {/* Situação atual (dez/2026) */}
+      <section id="situacao">
+        <SituacaoAtual intro="O que o back-end já entrega hoje, com a fonte de cada informação, e o que ainda está só no protótipo do Figma. Mesmos dados da documentação apresentada no SENAI CIMATEC." />
+      </section>
+
+      {/* Requisitos */}
+      <section id="requisitos">
+        <RequisitosStatus />
       </section>
 
       {/* Arquitetura & Regras */}
@@ -160,7 +184,7 @@ export default function FloraHubBackendPage() {
               { title: 'Motor de Regras (Strategy)', desc: 'Regras independentes injetadas como lista' },
               { title: 'Integração com APIs Externas', desc: 'OpenWeather com timeout, cache e fallback' },
               { title: 'Segurança de Entrada', desc: 'Proteção contra SSRF e validação de imagens' },
-              { title: 'PostgreSQL + Flyway', desc: 'Schema versionado em 7 migrations' },
+              { title: 'Informação com fonte', desc: 'GBIF, iNaturalist, POWO, ASPCA e Anvisa em cada resposta' },
               { title: 'Cache no Banco', desc: 'Espécies e clima reaproveitados entre análises' },
               { title: 'Testes Unitários', desc: 'JUnit 5 no motor de regras e na orquestração' },
               { title: 'REST API Design', desc: 'DTOs de resposta e tratamento de erros' },

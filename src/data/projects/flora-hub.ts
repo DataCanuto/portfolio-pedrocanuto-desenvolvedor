@@ -24,13 +24,13 @@ export const floraHubUx: Project = {
   slug: 'google-ux-designer',
   ...FLORA_HUB,
   shortDescription:
-    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, personas, mapa de empatia, auditoria de concorrentes, wireframes e testes de usabilidade.',
+    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com 37 pessoas, persona, mapa de empatia, auditoria de concorrentes, wireframes e protótipo no Figma. O projeto segue no SENAI CIMATEC, com a Apresentação da Documentação (dez/2026).',
   description:
-    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, mapa de empatia, mapa da jornada, auditoria de concorrentes e testes de usabilidade.',
+    'Fundamentos e métodos de UX Design (empatia, ideação, prototipação e teste) aplicados ao case study Flora Hub: pesquisa com usuários, mapa de empatia, mapa da jornada, auditoria de concorrentes e protótipos de baixa e alta fidelidade.',
   problem:
-    'Quem quer cuidar de plantas depende de grupos de WhatsApp, vídeos e buscas soltas na internet: informação fragmentada e pouco confiável, principalmente sobre a segurança das plantas para crianças e pets.',
+    'Quem cuida de plantas encontra informação espalhada em grupos de WhatsApp, vídeos, sites, apps e lojas, que muitas vezes se contradizem; a pessoa não sabe em qual confiar, se há risco para quem está por perto nem se é a época certa.',
   objective:
-    'Projetar, seguindo o processo de UX do Google (empatia, definição, ideação, prototipação e teste), um app que reúna identificação de plantas, cuidados confiáveis e comunidade, validado em testes com usuários.',
+    'Projetar, seguindo o processo de UX do Google (empatia, definição, ideação, prototipação e teste), um hub que reúna identificação de plantas, cuidados com fonte e comunidade; o teste com usuários é o próximo passo.',
   status: 'concluido',
   category: 'frontend',
   featured: false,
@@ -116,9 +116,9 @@ export const floraHubBackend: Project = {
   slug: 'flora-hub',
   ...FLORA_HUB,
   shortDescription:
-    'Backend em Spring Boot com Spring AI: a foto de uma planta é enviada ao GPT-4o para identificação, e um motor de regras cruza os cuidados da espécie com o clima da OpenWeather para gerar recomendações. Evolução do projeto Spring AI Budgeting (DIO).',
+    'Backend em Spring Boot com Spring AI: a foto de uma planta é identificada pelo GPT-4o e conferida no GBIF; cada resposta traz fonte (iNaturalist, POWO/Kew, ASPCA, Anvisa) e um motor de regras cruza os cuidados com o clima da OpenWeather. Inclui os requisitos RF01–RF21 e RS01–RS08 com a situação de cada um.',
   description:
-    'Backend com Spring AI e GPT-4o: recebe a foto de uma planta, identifica a espécie e cruza os cuidados ideais com o clima da OpenWeather em um motor de regras que gera recomendações.',
+    'Backend com Spring AI e GPT-4o: recebe a foto de uma planta, identifica a espécie (nome conferido no GBIF), mostra toxicidade para cães e gatos (ASPCA) e uso medicinal com fonte oficial (Anvisa), e cruza os cuidados com o clima da OpenWeather em um motor de regras.',
   problem:
     'Saber como cuidar de uma planta exige primeiro identificar a espécie e depois adaptar os cuidados ao clima local, juntando fontes diferentes; e uma resposta de IA sozinha não é confiável para decidir esses cuidados.',
   objective:
@@ -166,7 +166,10 @@ export const floraHubBackend: Project = {
   architecture:
     'O cliente envia a foto da planta (URL pública ou base64) e, opcionalmente, a localização. O backend valida a imagem, consulta o cache de espécies e de clima e executa um motor de regras (padrão Strategy) que cruza os cuidados ideais com o clima atual. Identificação botânica, saúde aparente e perfil de cuidados vêm do GPT-4o como JSON tipado, combinados às recomendações.',
   features: [
-    'Identificação da espécie a partir de foto',
+    'Identificação da espécie a partir de foto, com nome científico conferido no GBIF',
+    'Fotos reais e fontes da espécie (iNaturalist, POWO/Kew, GBIF)',
+    'Toxicidade para cães e gatos (54 plantas, ASPCA) com primeiros socorros',
+    'Uso medicinal só com fonte oficial (Anvisa, 20 plantas)',
     'Recomendações de cuidado cruzadas com o clima local',
     'Interface de identificação integrada à API (Preact + Vite)',
   ],
@@ -175,10 +178,16 @@ export const floraHubBackend: Project = {
   database: [
     'PostgreSQL',
     'Spring Data JPA',
-    'Schema versionado em 7 migrations Flyway',
+    'Na fase de teste, tabelas geradas pelo Hibernate a partir das entidades (Flyway removido)',
+    'Bases de toxicidade (ASPCA) e fitoterápicos (Anvisa) carregadas via data.sql',
     'Cache de espécies e clima no banco',
   ],
-  integrations: ['OpenAI GPT-4o (multimodal)', 'OpenWeather API com timeout, cache e fallback'],
+  integrations: [
+    'OpenAI GPT-4o (multimodal)',
+    'OpenWeather API com timeout, cache e fallback',
+    'GBIF, iNaturalist e POWO/Kew (nome e referências da espécie)',
+    'ASPCA (toxicidade) e Anvisa (uso medicinal)',
+  ],
   aiUsage:
     'Spring AI ChatClient multimodal envia a imagem ao GPT-4o, com saída estruturada mapeada para records Java (1 a 2 chamadas por análise). A IA fornece dados; as decisões ficam no motor de regras em Java.',
   repository: 'https://github.com/DataCanuto/FloraHub',
