@@ -205,8 +205,8 @@ const webDesignSteps = [
     icon: Workflow,
     title: 'Protótipo e testes de usabilidade',
     description:
-      'Conectar as telas em um protótipo navegável e preparar o teste com usuários, para iterar com base em evidências.',
-    deliverable: 'Protótipo de baixa fidelidade navegável (teste com usuários é o próximo passo)',
+      'Conectar as telas em um protótipo navegável, testar com usuários reais e iterar com base em evidências.',
+    deliverable: 'Protótipo de baixa fidelidade e relatório de testes',
   },
   {
     icon: Palette,
@@ -417,9 +417,9 @@ export default function Foundations() {
           {/* Site map do Flora Hub */}
           <h4 className="text-xl font-bold text-dark-header-text mb-2">Site Map do Flora Hub</h4>
           <p className="text-gray-400 max-w-3xl leading-relaxed mb-6">
-            Estrutura de telas do app, derivada da pesquisa. Nos rascunhos em papel, a identificação
-            por câmera ficou como a ação central, por isso ganhou lugar na navegação principal, e o
-            aviso de risco para pessoas e animais por perto fica a um toque do resultado.
+            Estrutura de telas do app, derivada da pesquisa. Nos testes com wireframes de papel, a
+            identificação por câmera se mostrou a ação central, por isso ganhou lugar na navegação
+            principal, e o selo de segurança para pets e crianças fica a um toque do resultado.
           </p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
