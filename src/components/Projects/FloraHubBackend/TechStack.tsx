@@ -35,7 +35,7 @@ export default function TechStack() {
       items: [
         { name: 'PostgreSQL', description: 'Histórico de análises, espécies e cache de clima', badge: 'Database' },
         { name: 'Spring Data JPA', description: 'Repositórios e mapeamento das entidades', badge: 'Core' },
-        { name: 'Flyway', description: '7 migrations versionadas do schema', badge: 'Migrations' },
+        { name: 'Hibernate + data.sql', description: 'Schema gerado na fase de teste; bases ASPCA e Anvisa carregadas no início', badge: 'Schema' },
       ],
       color: 'from-green-500/20 to-green-600/20',
       borderColor: 'border-green-500/30',
@@ -45,8 +45,10 @@ export default function TechStack() {
       icon: CloudSun,
       items: [
         { name: 'OpenWeather API', description: 'Temperatura, umidade, vento e chuva por coordenada', badge: 'API' },
+        { name: 'GBIF · iNaturalist · POWO', description: 'Nome científico conferido e fontes da espécie', badge: 'Fontes' },
+        { name: 'ASPCA · Anvisa', description: 'Toxicidade para cães e gatos e uso medicinal com fonte oficial', badge: 'Fontes' },
         { name: 'RestClient / HttpClient', description: 'Chamadas externas com timeout e sem redirects', badge: 'HTTP' },
-        { name: 'JUnit 5', description: 'Testes do motor de regras e do fluxo de análise', badge: 'Testing' },
+        { name: 'JUnit 5', description: '29 testes do motor de regras, toxicidade e fluxo de análise', badge: 'Testing' },
         { name: 'Preact + Vite', description: 'Frontend de testes usado na simulação', badge: 'Frontend' },
       ],
       color: 'from-orange-500/20 to-orange-600/20',

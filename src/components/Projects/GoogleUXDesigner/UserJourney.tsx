@@ -314,8 +314,8 @@ export default function UserJourney() {
             <h3 className="text-2xl font-bold text-dark-header-text">Portfólio do Projeto — Flora Hub</h3>
           </div>
           <p className="text-gray-400 mb-6 max-w-2xl">
-            Case study completo, do problema à entrega: pesquisa, personas, wireframes, protótipos,
-            testes de usabilidade e considerações de acessibilidade.
+            Case study da certificação, do problema à entrega: pesquisa, personas, wireframes,
+            protótipos, plano de teste de usabilidade e considerações de acessibilidade.
           </p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
